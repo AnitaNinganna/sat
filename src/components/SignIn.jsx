@@ -1,0 +1,160 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Button from './Button';
+
+const SignIn = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+
+  const validateForm = () => {
+    const newErrors = {};
+    if (!email) newErrors.email = 'Email is required';
+    if (!password) newErrors.password = 'Password is required';
+    return newErrors;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const newErrors = validateForm();
+    setErrors(newErrors);
+    
+    if (Object.keys(newErrors).length === 0) {
+      alert(`Welcome back! 🎉\n\nYou've successfully signed in.`);
+      navigate('/');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center py-12 px-4">
+      {/* Background decoration */}
+      <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full -top-20 -right-20 blur-3xl"></div>
+      <div className="absolute w-96 h-96 bg-purple-500/10 rounded-full bottom-20 left-10 blur-3xl"></div>
+
+      <div className="relative z-10 w-full max-w-md">
+        {/* Back to home link */}
+        <Link to="/" className="inline-flex items-center gap-2 text-blue-300 hover:text-blue-200 mb-10 transition-all duration-300 group">
+          <span className="group-hover:-translate-x-1 transition-transform">←</span>
+          Back to Home
+        </Link>
+
+        {/* Sign In Card */}
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl p-10 hover:border-white/40 transition-all duration-300">
+          {/* Header */}
+          <div className="text-center mb-10">
+            <h1 className="text-4xl font-black text-white mb-3">Welcome Back</h1>
+            <p className="text-gray-300 text-lg">Sign in to your account to continue</p>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-7">
+            {/* Email Input */}
+            <div>
+              <label htmlFor="email" className="block text-sm font-bold text-gray-200 mb-3 uppercase tracking-wide">
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className={`w-full px-5 py-4 rounded-lg bg-white/10 border ${errors.email ? 'border-red-500' : 'border-white/20'} text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all duration-200 outline-none font-medium`}
+              />
+              {errors.email && <p className="text-red-400 text-sm mt-2 font-semibold">{errors.email}</p>}
+            </div>
+
+            {/* Password Input */}
+            <div>
+              <label htmlFor="password" className="block text-sm font-bold text-gray-200 mb-3 uppercase tracking-wide">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  id="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className={`w-full px-5 py-4 rounded-lg bg-white/10 border ${errors.password ? 'border-red-500' : 'border-white/20'} text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all duration-200 outline-none font-medium`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 transition-colors"
+                >
+                  {showPassword ? '👁️' : '👁️‍🗨️'}
+                </button>
+              </div>
+              {errors.password && <p className="text-red-400 text-sm mt-2 font-semibold">{errors.password}</p>}
+            </div>
+
+            {/* Remember Me & Forgot Password */}
+            <div className="flex items-center justify-between text-sm">
+              <label className="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white transition-colors group">
+                <input type="checkbox" className="w-4 h-4 rounded border-gray-500 accent-blue-600" />
+                <span className="font-medium">Remember me</span>
+              </label>
+              <a href="#" className="text-blue-400 hover:text-blue-300 transition-colors font-semibold">
+                Forgot password?
+              </a>
+            </div>
+
+            {/* Sign In Button */}
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              className="w-full font-bold text-lg"
+            >
+              Sign In
+            </Button>
+          </form>
+
+          {/* Divider */}
+          <div className="my-8 flex items-center gap-4">
+            <div className="flex-1 h-px bg-white/20"></div>
+            <span className="text-gray-400 text-sm font-semibold">or</span>
+            <div className="flex-1 h-px bg-white/20"></div>
+          </div>
+
+          {/* Social Sign In */}
+          <div className="grid grid-cols-2 gap-4">
+            <button type="button" className="px-4 py-4 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:border-white/40 transition-all duration-200 flex items-center justify-center gap-2 font-bold">
+              <span>🔵</span>
+              <span>Google</span>
+            </button>
+            <button type="button" className="px-4 py-4 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:border-white/40 transition-all duration-200 flex items-center justify-center gap-2 font-bold">
+              <span>🔵</span>
+              <span>GitHub</span>
+            </button>
+          </div>
+
+          {/* Sign Up Link */}
+          <p className="text-center text-gray-300 mt-10 text-lg">
+            Don't have an account?{' '}
+            <Link to="/signup" className="text-blue-400 hover:text-blue-300 font-bold transition-colors">
+              Sign up here
+            </Link>
+          </p>
+        </div>
+
+        {/* Footer Note */}
+        <p className="text-center text-gray-400 text-sm mt-10">
+          By signing in, you agree to our{' '}
+          <a href="#" className="text-blue-400 hover:text-blue-300 transition-colors font-semibold">
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a href="#" className="text-blue-400 hover:text-blue-300 transition-colors font-semibold">
+            Privacy Policy
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default SignIn;

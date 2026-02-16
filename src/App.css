@@ -1,0 +1,17 @@
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default margin and padding */
+body {
+  margin: 0;
+  padding: 0;
+}
+
